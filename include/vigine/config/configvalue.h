@@ -17,7 +17,7 @@ class ConfigValue;
 using ConfigArray = std::vector<ConfigValue>;
 using ConfigTable = std::map<std::string, ConfigValue, std::less<>>;
 
-enum class ConfigType
+enum class ConfigType : std::uint8_t
 {
     None,
     Boolean,
@@ -141,10 +141,10 @@ class VIGINECONFIG_API ConfigValue
         const double *held = getIfFloating();
         return held != nullptr ? *held : fallback;
     }
-    [[nodiscard]] std::string stringOr(std::string fallback) const
+    [[nodiscard]] std::string stringOr(const std::string &fallback) const
     {
         const std::string *held = getIfString();
-        return held != nullptr ? *held : std::move(fallback);
+        return held != nullptr ? *held : fallback;
     }
 
     bool operator==(const ConfigValue &other) const = default;

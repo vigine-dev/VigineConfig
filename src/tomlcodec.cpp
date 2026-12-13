@@ -1,9 +1,13 @@
 #include "vigine/config/tomlcodec.h"
 
+#include "vigine/config/configvalue.h"
 #include "vigine/format/datavalue.h"
 #include "vigine/format/tomlcodec.h"
+#include <vigine/format/idatavalue.h>
 
+#include <stdexcept>
 #include <string>
+#include <string_view>
 #include <utility>
 
 namespace vigine::config

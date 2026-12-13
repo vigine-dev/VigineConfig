@@ -1,10 +1,14 @@
 #include "vigine/config/schemaregistry.h"
 
+#include "vigine/config/configkey.h"
 #include "vigine/config/configtree.h"
+#include "vigine/config/configvalue.h"
 
 #include <memory>
 #include <sstream>
+#include <string>
 #include <utility>
+#include <vector>
 
 namespace vigine::config
 {

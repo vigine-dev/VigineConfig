@@ -1,6 +1,9 @@
 #include "vigine/config/configkey.h"
 
+#include <cstddef>
 #include <stdexcept>
+#include <string>
+#include <string_view>
 
 namespace vigine::config
 {

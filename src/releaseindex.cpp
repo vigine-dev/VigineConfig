@@ -1,13 +1,21 @@
 #include "vigine/config/releaseindex.h"
 
+#include "vigine/config/configvalue.h"
 #include "vigine/config/tomlcodec.h"
 
+#include <cstdint>
 #include <cstdlib>
 #include <exception>
+#include <filesystem>
 #include <fstream>
 #include <ios>
+#include <optional>
 #include <sstream>
+#include <string>
+#include <string_view>
 #include <system_error>
+#include <utility>
+#include <vector>
 
 namespace vigine::config
 {

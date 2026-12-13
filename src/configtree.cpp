@@ -1,5 +1,8 @@
 #include "vigine/config/configtree.h"
 
+#include "vigine/config/configkey.h"
+#include "vigine/config/configvalue.h"
+
 #include <cstddef>
 #include <string>
 #include <utility>
