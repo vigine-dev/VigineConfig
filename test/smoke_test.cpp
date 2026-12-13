@@ -1,6 +1,11 @@
+#include "vigine/config/configkey.h"
+#include "vigine/config/configtree.h"
+#include "vigine/config/configvalue.h"
+#include "vigine/config/tomlcodec.h"
+#include "vigine/config/version.h"
 #include <vigine/unittest/unittest.h>
 
-#include "vigineconfig/vigineconfig.h"
+#include "vigineconfig/vigineconfig.h" // IWYU pragma: keep
 
 #include <cstdint>
 #include <string>

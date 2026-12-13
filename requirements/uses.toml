@@ -1,0 +1,31 @@
+# What the engine (Vigine) takes from this library, each a requirement of its component scenario in test/component/uses.
+
+[[requirement]]
+id = "REQ_CONFIG_uses_001"
+text = "parseToml shall read a settings text into a ConfigValue table tree in which getIfTable, getIfString, getIfBoolean, isBoolean, getIfArray and integerOr answer the tables, strings, booleans, integers and arrays of tables ([[a.b]]) of the text, a ConfigTable being found by a string_view key."
+source = "the lead, 13.12.2026: every use from above is a scenario of the repository below; Vigine's kernel config (src/api/config/enginepublication.cpp: TomlKernelConfig stringValue, intValue, boolValue, find over 'a.b.0.key'), the control grants (src/kernel/controlgrants.cpp) and the load folder (src/kernel/loadfolder.cpp)"
+
+[[requirement]]
+id = "REQ_CONFIG_uses_002"
+text = "integerOr shall give its fallback for a value that is no integer, getIfBoolean shall give null for a value that is no boolean, and a key that is not in a table shall not be found."
+source = "the lead, 13.12.2026; Vigine's kernel config (intValue, boolValue with their fallbacks)"
+
+[[requirement]]
+id = "REQ_CONFIG_uses_003"
+text = "The tables of a parsed ConfigValue shall be changeable through getIfTable -- an entry replaced by move-assigning a ConfigValue, a new entry emplaced -- so that one settings text laid over another replaces what it names, adds what is new and keeps the rest."
+source = "the lead, 13.12.2026; Vigine's kernel config (TomlKernelConfig::overlay, mergeInto: this machine's settings over the shared ones)"
+
+[[requirement]]
+id = "REQ_CONFIG_uses_004"
+text = "parseToml shall throw ConfigParseError for a text that is not TOML."
+source = "the lead, 13.12.2026; Vigine's control grants and load folder (catch of config::ConfigParseError)"
+
+[[requirement]]
+id = "REQ_CONFIG_uses_005"
+text = "version() of vigineconfig/vigineconfig.h shall name the library's version as a text that is not empty: 0.2.0, the version CHANGELOG.md records last."
+source = "the lead, 13.12.2026; Vigine's src/core/config/vigineconfigversion.cpp (vigineConfigCoreVersion)"
+
+[[requirement]]
+id = "REQ_CONFIG_uses_006"
+text = "A schema of createSchemaRegistry shall keep the keys declared with their ConfigType and default as SchemaEntry in entries(); setValue and findValue shall write and find a value by a dotted ConfigKey in a table tree; serializeToml shall write a tree that parseToml reads back to the same values, keys unknown to the schema kept; and ConfigType shall keep the order None, Boolean, Integer, Floating, String, Array, Table (0-6) that the engine's ConfigKind is cast to."
+source = "the lead, 13.12.2026; Vigine's Configuration (src/core/config/configuration.cpp: declareImpl, setImpl, getImpl over the defaults, file and override layers, loadImpl, saveImpl, toBackendType with its static_assert)"

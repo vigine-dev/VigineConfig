@@ -1,8 +1,13 @@
 #include "vigine/config/layeredstore.h"
 
+#include "vigine/config/configkey.h"
 #include "vigine/config/configtree.h"
+#include "vigine/config/configvalue.h"
 
+#include <cstddef>
+#include <cstdint>
 #include <memory>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -81,7 +86,7 @@ class LayeredStore final : public ILayeredStore
     [[nodiscard]] std::string stringOr(const ConfigKey &key, std::string fallback) const override
     {
         const ConfigValue *found = find(key);
-        return found != nullptr ? found->stringOr(std::move(fallback)) : fallback;
+        return found != nullptr ? found->stringOr(fallback) : fallback;
     }
 
     [[nodiscard]] ConfigValue flatten() const override

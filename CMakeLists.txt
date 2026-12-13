@@ -80,7 +80,7 @@ configure_package_config_file(cmake/VigineConfigConfig.cmake.in
     ${CMAKE_CURRENT_BINARY_DIR}/VigineConfigConfig.cmake
     INSTALL_DESTINATION ${VIGINECONFIG_PACKAGE_DIR})
 write_basic_package_version_file(${CMAKE_CURRENT_BINARY_DIR}/VigineConfigConfigVersion.cmake
-    VERSION 0.1.0 COMPATIBILITY SameMajorVersion)
+    VERSION 0.2.0 COMPATIBILITY SameMajorVersion)
 install(FILES
     ${CMAKE_CURRENT_BINARY_DIR}/VigineConfigConfig.cmake
     ${CMAKE_CURRENT_BINARY_DIR}/VigineConfigConfigVersion.cmake
@@ -101,4 +101,9 @@ if(VIGINECONFIG_BUILD_TESTS)
         test/smoke_test.cpp
         test/tomlcodec_test.cpp)
     target_link_libraries(vigineconfig-test PRIVATE vigineconfig)
+
+    # The library as the engine uses it, for the component scenarios of test/component/uses: a program, not a suite --
+    # the scenarios run it with one command and read the JSON line it prints.
+    add_executable(vigineconfig_uses test/component/uses/program/main.cpp)
+    target_link_libraries(vigineconfig_uses PRIVATE vigineconfig)
 endif()
