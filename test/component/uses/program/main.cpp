@@ -198,7 +198,8 @@ int run(int argc, char **argv)
         {"fallback", fallbacks},
         {"overlay",  overlays },
         {"refuse",   refuses  },
-        {"version",  versions }
+        {"version",  versions },
+        {"layers",   layers   }
     };
     const auto found = argc == 2 ? commands.find(argv[1]) : commands.end();
     if (found == commands.end())
