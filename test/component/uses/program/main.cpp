@@ -4,6 +4,7 @@
 #include "vigine/config/configkey.h"
 #include "vigine/config/configtree.h"
 #include "vigine/config/configvalue.h"
+#include "vigine/config/releaseindex.h"
 #include "vigine/config/schemaregistry.h"
 #include "vigine/config/tomlcodec.h"
 #include "vigine/config/version.h"
@@ -142,6 +143,19 @@ int versions()
     return 0;
 }
 
+// The release index orders versions by their released numbers: the counters of a dev build are no pre-release.
+int devCounters()
+{
+    using vigine::config::compareVersions;
+    std::printf("{\"same_released\":%s,\"counters_do_not_order\":%s,\"next_release_newer\":%s,"
+                "\"pre_release_kept\":%s}\n",
+                said(compareVersions("1.4.2", "1.4.2.dev-1.0.3") == 0),
+                said(compareVersions("1.4.2.dev-2.0.0", "1.4.2.dev-0.0.1") == 0),
+                said(compareVersions("1.4.3.dev-0.0.0", "1.4.2.dev-9.9.9") > 0),
+                said(compareVersions("1.4.2-rc1", "1.4.2") < 0));
+    return 0;
+}
+
 // The engine's Configuration: a schema of declared keys with defaults, three layers looked up
 // override first, and a save that writes over what was read only the keys that differ from their
 // defaults.
@@ -199,13 +213,14 @@ int run(int argc, char **argv)
         {"overlay",  overlays },
         {"refuse",   refuses  },
         {"version",  versions },
-        {"layers",   layers   }
+        {"layers",   layers   },
+        {"devcounters", devCounters}
     };
     const auto found = argc == 2 ? commands.find(argv[1]) : commands.end();
     if (found == commands.end())
     {
         std::printf(
-            "{\"refused\":\"one command of: read fallback overlay refuse version layers\"}\n");
+            "{\"refused\":\"one command of: read fallback overlay refuse version layers devcounters\"}\n");
         return 2;
     }
     return found->second();

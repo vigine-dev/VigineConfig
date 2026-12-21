@@ -56,6 +56,18 @@ VIGINE_TEST(ReleaseIndex, VersionsOrderAsNumbersAndTheCommitDoesNotOrder)
         << "a pre-release before the version";
 }
 
+// REQ_CONFIG_releaseindex_001
+VIGINE_TEST(ReleaseIndex, ADevPartIsNoPreReleaseAndDoesNotOrderTheVersions)
+{
+    VIGINE_EXPECT_EQ(compareVersions("1.4.2", "1.4.2.dev-1.0.3"), 0);
+    VIGINE_EXPECT_EQ(compareVersions("1.4.2.dev-2.0.0", "1.4.2.dev-0.0.1"), 0);
+    VIGINE_EXPECT_EQ(compareVersions("1.4.2.dev-1.0.3+b485c665", "1.4.2"), 0);
+    VIGINE_EXPECT_LT(compareVersions("1.4.2.dev-9.9.9", "1.4.3"), 0);
+    VIGINE_EXPECT_GT(compareVersions("1.4.3.dev-0.0.0", "1.4.2.dev-9.9.9"), 0);
+    VIGINE_EXPECT_LT(compareVersions("1.4.2-rc1", "1.4.2.dev-0.0.0"), 0)
+        << "a pre-release still comes before the version, with or without counters";
+}
+
 // A deploy's index is debug.toml, a release's release.toml; a folder's index is found by either.
 VIGINE_TEST(ReleaseIndex, ADeployLiesWithDebugTomlAReleaseWithReleaseToml)
 {

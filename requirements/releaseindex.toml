@@ -1,0 +1,4 @@
+[[requirement]]
+id = "REQ_CONFIG_releaseindex_001"
+text = "The release index shall compare versions by their released numbers and shall not read a dev part as a pre-release."
+source = "the lead, 21.12.2026: the installer and the release index judge versions as the kernel does"

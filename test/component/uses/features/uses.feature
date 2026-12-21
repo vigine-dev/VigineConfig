@@ -46,3 +46,12 @@ Feature: VigineConfig as the engine uses it
     And it says "layered" is true
     And it says "saved_back" is true
     And it says "kinds_in_order" is true
+
+  @Req:REQ_CONFIG_releaseindex_001 @TC:CONFIG_uses_0007
+  Scenario: A dev part is no pre-release: the release index orders by the released numbers
+    Given the uses program of the build
+    When it runs "devcounters"
+    Then it says "same_released" is true
+    And it says "counters_do_not_order" is true
+    And it says "next_release_newer" is true
+    And it says "pre_release_kept" is true
