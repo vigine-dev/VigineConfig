@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.25)
 
-project(VigineConfig CXX)
+include(${CMAKE_CURRENT_LIST_DIR}/cmake/VigineConfigVersionFile.cmake)
+vigineconfig_read_version_file(${CMAKE_CURRENT_LIST_DIR}/VERSION)
+project(VigineConfig VERSION ${VERSION_FILE_RELEASED} LANGUAGES CXX)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${CMAKE_CURRENT_LIST_DIR}/VERSION)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -80,7 +83,7 @@ configure_package_config_file(cmake/VigineConfigConfig.cmake.in
     ${CMAKE_CURRENT_BINARY_DIR}/VigineConfigConfig.cmake
     INSTALL_DESTINATION ${VIGINECONFIG_PACKAGE_DIR})
 write_basic_package_version_file(${CMAKE_CURRENT_BINARY_DIR}/VigineConfigConfigVersion.cmake
-    VERSION 0.2.0 COMPATIBILITY SameMajorVersion)
+    VERSION ${PROJECT_VERSION} COMPATIBILITY SameMajorVersion)
 install(FILES
     ${CMAKE_CURRENT_BINARY_DIR}/VigineConfigConfig.cmake
     ${CMAKE_CURRENT_BINARY_DIR}/VigineConfigConfigVersion.cmake
