@@ -60,7 +60,8 @@ std::vector<std::string> wordsOf(const ConfigTable &table, const char *name)
     return words;
 }
 
-// A version's parts before '+': the numbers of major.minor.patch and the pre-release, if any.
+// A version's parts before '+': the numbers of major.minor.patch and the pre-release, if any. The
+// counters of a dev build (".dev-A.B.C" after the numbers) are no part of the order.
 struct VersionParts
 {
     long numbers[3]{0, 0, 0};
@@ -71,6 +72,7 @@ VersionParts partsOf(std::string_view version)
 {
     VersionParts parts;
     version = version.substr(0, version.find('+'));
+    version = version.substr(0, version.find(".dev-"));
     if (const std::size_t dash = version.find('-'); dash != std::string_view::npos)
     {
         parts.preRelease = std::string{version.substr(dash + 1)};

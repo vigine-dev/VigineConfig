@@ -143,7 +143,8 @@ int versions()
     return 0;
 }
 
-// The release index orders versions by their released numbers: the counters of a dev build are no pre-release.
+// The release index orders versions by their released numbers; the counters of a dev build are no
+// pre-release.
 int devCounters()
 {
     using vigine::config::compareVersions;
@@ -208,19 +209,19 @@ int layers()
 int run(int argc, char **argv)
 {
     const std::map<std::string, std::function<int()>> commands{
-        {"read",     reads    },
-        {"fallback", fallbacks},
-        {"overlay",  overlays },
-        {"refuse",   refuses  },
-        {"version",  versions },
-        {"layers",   layers   },
+        {"read",        reads      },
+        {"fallback",    fallbacks  },
+        {"overlay",     overlays   },
+        {"refuse",      refuses    },
+        {"version",     versions   },
+        {"layers",      layers     },
         {"devcounters", devCounters}
     };
     const auto found = argc == 2 ? commands.find(argv[1]) : commands.end();
     if (found == commands.end())
     {
-        std::printf(
-            "{\"refused\":\"one command of: read fallback overlay refuse version layers devcounters\"}\n");
+        std::printf("{\"refused\":\"one command of: read fallback overlay refuse version layers "
+                    "devcounters\"}\n");
         return 2;
     }
     return found->second();
