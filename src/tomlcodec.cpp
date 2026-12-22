@@ -102,6 +102,8 @@ DataValue toToml(const ConfigValue &value)
 }
 } // namespace
 
+ConfigParseError::~ConfigParseError() = default;
+
 ConfigValue parseToml(std::string_view text)
 {
     try
