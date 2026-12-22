@@ -46,3 +46,10 @@ Feature: VigineConfig as the engine uses it
     And it says "layered" is true
     And it says "saved_back" is true
     And it says "kinds_in_order" is true
+
+  @Req:REQ_CONFIG_uses_007 @TC:CONFIG_uses_0007
+  Scenario: A module catches the error of a broken settings text by its type
+    Given the uses program of the build
+    When it runs "module"
+    Then it says "opened" is true
+    And it says "caught_by_type" is true

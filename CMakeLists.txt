@@ -106,4 +106,19 @@ if(VIGINECONFIG_BUILD_TESTS)
     # the scenarios run it with one command and read the JSON line it prints.
     add_executable(vigineconfig_uses test/component/uses/program/main.cpp)
     target_link_libraries(vigineconfig_uses PRIVATE vigineconfig)
+
+    # A module as the engine's kernel opens one, for the scenario that asks whether it catches the library's errors by type.
+    add_library(vigineconfig_usesmodule MODULE test/component/uses/program/module.cpp)
+    target_link_libraries(vigineconfig_usesmodule PRIVATE vigineconfig)
+    set_target_properties(vigineconfig_usesmodule PROPERTIES PREFIX "" CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON
+        LIBRARY_OUTPUT_DIRECTORY "$<TARGET_FILE_DIR:vigineconfig_uses>")
+    if(NOT WIN32)
+        set_target_properties(vigineconfig_usesmodule PROPERTIES SUFFIX ".so")
+    endif()
+    if(UNIX AND NOT APPLE)
+        target_link_options(vigineconfig_usesmodule PRIVATE
+            "LINKER:--version-script=${CMAKE_CURRENT_SOURCE_DIR}/test/component/uses/program/module.map")
+    endif()
+    target_link_libraries(vigineconfig_uses PRIVATE ${CMAKE_DL_LIBS})
+    add_dependencies(vigineconfig_uses vigineconfig_usesmodule)
 endif()

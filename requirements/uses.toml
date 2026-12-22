@@ -29,3 +29,8 @@ source = "the lead, 13.12.2026; Vigine's src/core/config/vigineconfigversion.cpp
 id = "REQ_CONFIG_uses_006"
 text = "A schema of createSchemaRegistry shall keep the keys declared with their ConfigType and default as SchemaEntry in entries(); setValue and findValue shall write and find a value by a dotted ConfigKey in a table tree; serializeToml shall write a tree that parseToml reads back to the same values, keys unknown to the schema kept; and ConfigType shall keep the order None, Boolean, Integer, Floating, String, Array, Table (0-6) that the engine's ConfigKind is cast to."
 source = "the lead, 13.12.2026; Vigine's Configuration (src/core/config/configuration.cpp: declareImpl, setImpl, getImpl over the defaults, file and override layers, loadImpl, saveImpl, toBackendType with its static_assert)"
+
+[[requirement]]
+id = "REQ_CONFIG_uses_007"
+text = "When a library that was opened with its names kept inside it, as the engine's kernel opens a module, gives a broken settings text to parseToml, it shall catch ConfigParseError by its type, on every system."
+source = "22.12.2026, seen on Linux: every module of the network took these errors for others, each file having a typeinfo of its own"
