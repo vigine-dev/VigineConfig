@@ -47,7 +47,7 @@ Feature: VigineConfig as the engine uses it
     And it says "saved_back" is true
     And it says "kinds_in_order" is true
 
-  @Req:REQ_CONFIG_releaseindex_001 @TC:CONFIG_uses_0007
+  @Req:REQ_CONFIG_releaseindex_001 @TC:CONFIG_uses_0008
   Scenario: A dev part is no pre-release: the release index orders by the released numbers
     Given the uses program of the build
     When it runs "devcounters"
@@ -55,3 +55,10 @@ Feature: VigineConfig as the engine uses it
     And it says "counters_do_not_order" is true
     And it says "next_release_newer" is true
     And it says "pre_release_kept" is true
+
+  @Req:REQ_CONFIG_uses_007 @TC:CONFIG_uses_0007
+  Scenario: A module catches the error of a broken settings text by its type
+    Given the uses program of the build
+    When it runs "module"
+    Then it says "opened" is true
+    And it says "caught_by_type" is true

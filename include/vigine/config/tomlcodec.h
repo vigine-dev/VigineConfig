@@ -13,6 +13,9 @@ class VIGINECONFIG_API ConfigParseError : public std::runtime_error
 {
   public:
     using std::runtime_error::runtime_error;
+    // Defined in the library, so that the type is one for all who catch it: a class whose every virtual
+    // function is inline has a typeinfo in each library that names it.
+    ~ConfigParseError() override;
 };
 
 // Parse TOML text into a ConfigValue table tree. Throws ConfigParseError on

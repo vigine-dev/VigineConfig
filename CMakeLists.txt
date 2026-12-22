@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.25)
 
-project(VigineConfig CXX)
+include(${CMAKE_CURRENT_LIST_DIR}/cmake/VigineConfigVersionFile.cmake)
+vigineconfig_read_version_file(${CMAKE_CURRENT_LIST_DIR}/VERSION)
+project(VigineConfig VERSION ${VERSION_FILE_RELEASED} LANGUAGES CXX)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${CMAKE_CURRENT_LIST_DIR}/VERSION)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -80,7 +83,7 @@ configure_package_config_file(cmake/VigineConfigConfig.cmake.in
     ${CMAKE_CURRENT_BINARY_DIR}/VigineConfigConfig.cmake
     INSTALL_DESTINATION ${VIGINECONFIG_PACKAGE_DIR})
 write_basic_package_version_file(${CMAKE_CURRENT_BINARY_DIR}/VigineConfigConfigVersion.cmake
-    VERSION 0.2.0 COMPATIBILITY SameMajorVersion)
+    VERSION ${PROJECT_VERSION} COMPATIBILITY SameMajorVersion)
 install(FILES
     ${CMAKE_CURRENT_BINARY_DIR}/VigineConfigConfig.cmake
     ${CMAKE_CURRENT_BINARY_DIR}/VigineConfigConfigVersion.cmake
@@ -106,4 +109,19 @@ if(VIGINECONFIG_BUILD_TESTS)
     # the scenarios run it with one command and read the JSON line it prints.
     add_executable(vigineconfig_uses test/component/uses/program/main.cpp)
     target_link_libraries(vigineconfig_uses PRIVATE vigineconfig)
+
+    # A module as the engine's kernel opens one, for the scenario that asks whether it catches the library's errors by type.
+    add_library(vigineconfig_usesmodule MODULE test/component/uses/program/module.cpp)
+    target_link_libraries(vigineconfig_usesmodule PRIVATE vigineconfig)
+    set_target_properties(vigineconfig_usesmodule PROPERTIES PREFIX "" CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON
+        LIBRARY_OUTPUT_DIRECTORY "$<TARGET_FILE_DIR:vigineconfig_uses>")
+    if(NOT WIN32)
+        set_target_properties(vigineconfig_usesmodule PROPERTIES SUFFIX ".so")
+    endif()
+    if(UNIX AND NOT APPLE)
+        target_link_options(vigineconfig_usesmodule PRIVATE
+            "LINKER:--version-script=${CMAKE_CURRENT_SOURCE_DIR}/test/component/uses/program/module.map")
+    endif()
+    target_link_libraries(vigineconfig_uses PRIVATE ${CMAKE_DL_LIBS})
+    add_dependencies(vigineconfig_uses vigineconfig_usesmodule)
 endif()
