@@ -2,3 +2,33 @@
 id = "REQ_CONFIG_releaseindex_001"
 text = "The release index shall compare versions by their released numbers and shall not read a dev part as a pre-release."
 source = "the lead, 21.12.2026: the installer and the release index judge versions as the kernel does"
+
+[[requirement]]
+id = "REQ_CONFIG_releaseindex_002"
+text = "When the index of a release is written, the text shall be TOML in which any reader of TOML finds, under the schema vigine.release/0, every word, list and file that was set, whatever letters they hold."
+source = "the lead, 23.12.2026: a part of the library no component scenario held; include/vigine/config/releaseindex.h, indexText; VigineBuild writes every release by it"
+
+[[requirement]]
+id = "REQ_CONFIG_releaseindex_003"
+text = "When the index of a release is read, the library shall give every word, list and file it says, and an empty word, no list, no size and no signature for what it does not say."
+source = "the lead, 23.12.2026: a part of the library no component scenario held; include/vigine/config/releaseindex.h, parseIndex and readIndex; VigineLibrarium reads every release by it"
+
+[[requirement]]
+id = "REQ_CONFIG_releaseindex_004"
+text = "The index of a release shall lie in release.toml and that of a deploy to the debug network in debug.toml, and reading the index of a folder shall find whichever of the two stands there."
+source = "the lead, 23.12.2026: a part of the library no component scenario held; include/vigine/config/releaseindex.h, indexFileName and readIndexIn"
+
+[[requirement]]
+id = "REQ_CONFIG_releaseindex_005"
+text = "If the index of a release is no TOML, is of another schema, names no project, version or platform, says another kind than its file name does, or is not there, then the library shall refuse it and say why."
+source = "the lead, 23.12.2026: a part of the library no component scenario held; include/vigine/config/releaseindex.h, parseIndex and readIndexIn"
+
+[[requirement]]
+id = "REQ_CONFIG_releaseindex_006"
+text = "The library shall tell the place of a release as the folder <platform>/<project>/<version>+<commit> under the root it is given, the platform being that of the system it runs on."
+source = "the lead, 23.12.2026: a part of the library no component scenario held; include/vigine/config/releaseindex.h, releaseFolder and platformName; VigineBuild lays a release there"
+
+[[requirement]]
+id = "REQ_CONFIG_releaseindex_007"
+text = "When two versions are compared, the library shall order them by the numbers of major, minor and patch, a number left out being 0, then a pre-release before the release itself and pre-releases by their numbers, and shall leave out what follows a plus."
+source = "the lead, 23.12.2026: a part of the library no component scenario held; include/vigine/config/releaseindex.h, compareVersions; VigineLibrarium chooses the newest release by it"

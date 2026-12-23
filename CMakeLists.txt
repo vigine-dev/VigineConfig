@@ -110,6 +110,10 @@ if(VIGINECONFIG_BUILD_TESTS)
     add_executable(vigineconfig_uses test/component/uses/program/main.cpp)
     target_link_libraries(vigineconfig_uses PRIVATE vigineconfig)
 
+    # The release index written, read and compared, one order a run, for the scenarios of test/component/releaseindex.
+    add_executable(vigineconfig_releaseindex test/component/releaseindex/program/main.cpp)
+    target_link_libraries(vigineconfig_releaseindex PRIVATE vigineconfig)
+
     # A module as the engine's kernel opens one, for the scenario that asks whether it catches the library's errors by type.
     add_library(vigineconfig_usesmodule MODULE test/component/uses/program/module.cpp)
     target_link_libraries(vigineconfig_usesmodule PRIVATE vigineconfig)
