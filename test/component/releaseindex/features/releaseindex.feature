@@ -21,7 +21,7 @@ Feature: What a release holds stands in one index beside its files
       """
     Then another reader of TOML finds all of it in "release.toml", under the schema "vigine.release/0"
 
-  @Req:REQ_CONFIG_releaseindex_002 @TC:CONFIG_releaseindex_0002 @Defect:release-index-with-a-line-break-is-no-toml
+  @Req:REQ_CONFIG_releaseindex_002 @TC:CONFIG_releaseindex_0002
   Scenario: A line break in what is written of a release stays inside its value
     When the program writes the index of a release that says
       """
@@ -137,7 +137,7 @@ Feature: What a release holds stands in one index beside its files
       | 1.2.1-rc1  | newer    | 1.2.0      |
       | 1.2.0+aaaa | the same | 1.2.0+bbbb |
 
-  @Req:REQ_CONFIG_releaseindex_007 @TC:CONFIG_releaseindex_0008 @Defect:tenth-release-candidate-stands-before-the-second
+  @Req:REQ_CONFIG_releaseindex_007 @TC:CONFIG_releaseindex_0008
   Scenario: The tenth candidate for a release is newer than the second
     When the version "1.2.0-rc10" is compared with "1.2.0-rc2"
     Then it is newer

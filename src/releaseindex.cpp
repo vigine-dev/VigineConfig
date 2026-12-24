@@ -3,6 +3,8 @@
 #include "vigine/config/configvalue.h"
 #include "vigine/config/tomlcodec.h"
 
+#include <algorithm>
+#include <cstddef>
 #include <cstdint>
 #include <cstdlib>
 #include <exception>
@@ -22,14 +24,20 @@ namespace vigine::config
 namespace
 {
 
+// A basic string of TOML: a control character stands in it only as an escape.
 std::string tomlQuoted(std::string_view text)
 {
+    constexpr const char *kDigits = "0123456789ABCDEF";
     std::string out{"\""};
     for (const char letter : text)
     {
+        const auto code = static_cast<unsigned char>(letter);
         if (letter == '"' || letter == '\\')
-            out.push_back('\\');
-        out.push_back(letter);
+            out += {'\\', letter};
+        else if (code < 0x20U || code == 0x7FU)
+            out += {'\\', 'u', '0', '0', kDigits[code >> 4U], kDigits[code & 0xFU]};
+        else
+            out.push_back(letter);
     }
     return out + "\"";
 }
@@ -86,6 +94,41 @@ VersionParts partsOf(std::string_view version)
         version = dot == std::string_view::npos ? std::string_view{} : version.substr(dot + 1);
     }
     return parts;
+}
+
+bool isDigit(char letter) { return letter >= '0' && letter <= '9'; }
+
+// The digits at the head of `text`, taken off it, without the zeros they begin with.
+std::string_view numberTakenOff(std::string_view &text)
+{
+    const std::size_t end   = std::min(text.find_first_not_of("0123456789"), text.size());
+    std::string_view number = text.substr(0, end);
+    text.remove_prefix(end);
+    number.remove_prefix(std::min(number.find_first_not_of('0'), number.size()));
+    return number;
+}
+
+// Pre-releases by their letters and, where both hold a number, by the number: rc2 before rc10.
+int comparePreReleases(std::string_view left, std::string_view right)
+{
+    while (!left.empty() && !right.empty())
+    {
+        if (isDigit(left.front()) && isDigit(right.front()))
+        {
+            const std::string_view older = numberTakenOff(left);
+            const std::string_view newer = numberTakenOff(right);
+            if (older.size() != newer.size())
+                return older.size() < newer.size() ? -1 : 1;
+            if (const int order = older.compare(newer); order != 0)
+                return order < 0 ? -1 : 1;
+            continue;
+        }
+        if (left.front() != right.front())
+            return left.front() < right.front() ? -1 : 1;
+        left.remove_prefix(1);
+        right.remove_prefix(1);
+    }
+    return left.empty() == right.empty() ? 0 : left.empty() ? -1 : 1;
 }
 
 } // namespace
@@ -216,12 +259,10 @@ int compareVersions(std::string_view left, std::string_view right)
     for (int index = 0; index < 3; ++index)
         if (older.numbers[index] != newer.numbers[index])
             return older.numbers[index] < newer.numbers[index] ? -1 : 1;
-    if (older.preRelease == newer.preRelease)
-        return 0;
     // A pre-release comes before the version itself.
-    if (older.preRelease.empty() || newer.preRelease.empty())
+    if (older.preRelease.empty() != newer.preRelease.empty())
         return older.preRelease.empty() ? 1 : -1;
-    return older.preRelease < newer.preRelease ? -1 : 1;
+    return comparePreReleases(older.preRelease, newer.preRelease);
 }
 
 } // namespace vigine::config

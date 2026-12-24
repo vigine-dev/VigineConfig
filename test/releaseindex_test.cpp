@@ -37,6 +37,17 @@ VIGINE_TEST(ReleaseIndex, TheIndexReadsBackWhatWasWritten)
     VIGINE_EXPECT_TRUE(read->files()[0].signedFile());
 }
 
+VIGINE_TEST(ReleaseIndex, ControlCharactersInAWordStayInIt)
+{
+    const std::string word{"first\nsecond\r\t\x01\x7F \"quoted\" \\ \u043C\u0430\u043F\u0430"};
+    ReleaseIndex index;
+    index.setProject("codemap").setVersion("0.4.2").setPlatform(platformName()).setBuilt(word);
+    std::string refusal;
+    const auto read = parseIndex(indexText(index), refusal);
+    VIGINE_ASSERT_TRUE(read.has_value()) << refusal;
+    VIGINE_EXPECT_EQ(read->built(), word);
+}
+
 VIGINE_TEST(ReleaseIndex, ATextThatIsNoIndexIsRefused)
 {
     std::string refusal;
@@ -52,6 +63,12 @@ VIGINE_TEST(ReleaseIndex, VersionsOrderAsNumbersAndTheCommitDoesNotOrder)
     VIGINE_EXPECT_GT(compareVersions("0.10.0", "0.9.9"), 0) << "numbers, not letters";
     VIGINE_EXPECT_EQ(compareVersions("0.4.2+b485c665", "0.4.2+2a67feef"), 0);
     VIGINE_EXPECT_EQ(compareVersions("1", "1.0.0"), 0) << "a missing part is 0";
+    VIGINE_EXPECT_LT(compareVersions("1.0.0-rc2", "1.0.0-rc10"), 0) << "numbers, not letters";
+    VIGINE_EXPECT_GT(compareVersions("1.0.0-rc10", "1.0.0-rc9"), 0);
+    VIGINE_EXPECT_EQ(compareVersions("1.0.0-rc02", "1.0.0-rc2"), 0)
+        << "a zero in front is no number";
+    VIGINE_EXPECT_LT(compareVersions("1.0.0-alpha.9", "1.0.0-beta.1"), 0);
+    VIGINE_EXPECT_LT(compareVersions("1.0.0-rc", "1.0.0-rc1"), 0);
     VIGINE_EXPECT_LT(compareVersions("1.0.0-rc1", "1.0.0"), 0)
         << "a pre-release before the version";
 }
