@@ -5,7 +5,6 @@
 #include "vigine/config/vigineconfig_export.h"
 
 #include <memory>
-#include <string>
 #include <utility>
 #include <vector>
 
@@ -30,28 +29,7 @@ class VIGINECONFIG_API SchemaEntry
     ConfigValue _defaultValue;
 };
 
-// What validating a tree found: whether it is sound, the errors if not, and the tree with the
-// defaults filled in.
-class VIGINECONFIG_API ValidationResult
-{
-  public:
-    ValidationResult(bool ok, std::vector<std::string> errors, ConfigValue resolved)
-        : _ok(ok), _errors(std::move(errors)), _resolved(std::move(resolved))
-    {
-    }
-
-    [[nodiscard]] bool ok() const noexcept { return _ok; }
-    [[nodiscard]] const std::vector<std::string> &errors() const noexcept { return _errors; }
-    [[nodiscard]] const ConfigValue &resolved() const noexcept { return _resolved; }
-
-  private:
-    bool _ok;
-    std::vector<std::string> _errors;
-    ConfigValue _resolved;
-};
-
-// Declares the expected shape of a configuration: which keys exist, their type,
-// and a default. validate() type-checks a tree and fills defaults for absentees.
+// Declares the expected shape of a configuration: which keys exist, their type, and a default.
 class VIGINECONFIG_API ISchemaRegistry
 {
   public:
@@ -61,11 +39,6 @@ class VIGINECONFIG_API ISchemaRegistry
     virtual void declare(ConfigKey key, ConfigType type, ConfigValue defaultValue) = 0;
 
     [[nodiscard]] virtual const std::vector<SchemaEntry> &entries() const noexcept = 0;
-
-    // Type-check `tree` against the schema and return a resolved copy with
-    // defaults applied for missing keys. Type mismatches are reported as errors
-    // and leave the offending value untouched in the resolved tree.
-    [[nodiscard]] virtual ValidationResult validate(const ConfigValue &tree) const = 0;
 };
 
 // A registry with nothing declared.
