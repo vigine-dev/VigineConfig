@@ -17,7 +17,6 @@ find_package(VigineFormat REQUIRED)
 set(VIGINECONFIG_SOURCES
     src/configkey.cpp
     src/configtree.cpp
-    src/layeredstore.cpp
     src/releaseindex.cpp
     src/schemaregistry.cpp
     src/tomlcodec.cpp
@@ -98,7 +97,6 @@ if(VIGINECONFIG_BUILD_TESTS)
         test/configkey_test.cpp
         test/configtree_test.cpp
         test/configvalue_test.cpp
-        test/layeredstore_test.cpp
         test/releaseindex_test.cpp
         test/schemaregistry_test.cpp
         test/smoke_test.cpp

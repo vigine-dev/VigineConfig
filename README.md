@@ -15,8 +15,6 @@ transformations that a host application wires into its own I/O and eventing.
 - **Config tree** — `findValue` / `setValue` navigate and mutate a tree by key.
 - **SchemaRegistry** — declare expected keys with a type and default; `validate`
   type-checks a tree and fills in defaults for absent keys.
-- **LayeredStore** — stack configuration layers (defaults < file < overrides)
-  with fall-through lookup and a deep-merge `flatten`.
 
 ## Build
 
