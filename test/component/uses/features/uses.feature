@@ -31,11 +31,11 @@ Feature: VigineConfig as the engine uses it
     Then it says "broken_refused" is true
 
   @Req:REQ_CONFIG_uses_005 @TC:CONFIG_uses_0005
-  Scenario: The library names its version, 0.3.0
+  Scenario: The library names its version, 0.2.0
     Given the uses program of the build
     When it runs "version"
     Then it says "named" is true
-    And it says "is_0_3_0" is true
+    And it says "is_0_2_0" is true
 
   @Req:REQ_CONFIG_uses_006 @TC:CONFIG_uses_0006
   Scenario: The engine's configuration: declared keys, three layers looked up override first, a save of what differs

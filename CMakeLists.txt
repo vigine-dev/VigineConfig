@@ -14,7 +14,7 @@ option(VIGINECONFIG_BUILD_TESTS "Build VigineConfig tests (they come from Vigine
 # VigineUnitTest brings the tests and the checks a build may carry (VIGINE_SANITIZER, VIGINE_COVERAGE); it is
 # found from CMAKE_PREFIX_PATH (<root>/install/<variant>).
 if(VIGINECONFIG_BUILD_TESTS OR VIGINE_SANITIZER OR VIGINE_COVERAGE)
-    find_package(VigineUnitTest 0.2 REQUIRED)
+    find_package(VigineUnitTest 0.1 REQUIRED)
 endif()
 
 # VigineFormat is found from CMAKE_PREFIX_PATH (<root>/install/<variant>).
@@ -28,6 +28,8 @@ set(VIGINECONFIG_SOURCES
     src/tomlcodec.cpp
     src/version.cpp)
 list(TRANSFORM VIGINECONFIG_SOURCES PREPEND ${CMAKE_CURRENT_SOURCE_DIR}/)
+set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/src/version.cpp PROPERTIES
+    COMPILE_DEFINITIONS VIGINECONFIG_RELEASED_VERSION="${PROJECT_VERSION}")
 
 set(VIGINECONFIG_GENERATED_INCLUDE ${CMAKE_CURRENT_BINARY_DIR}/generated)
 # VigineConfig is a shared library: it exports only its own interfaces, factories, value

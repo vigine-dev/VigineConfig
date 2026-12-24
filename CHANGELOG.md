@@ -2,14 +2,12 @@
 
 ## Unreleased
 
-## 0.3.0
-
 - `ILayeredStore` with `createLayeredStore`, and `ISchemaRegistry::validate` with `ValidationResult`, are gone: no repository called them.
 - A control character in a word of a release index is written as an escape of TOML, so the index reads back.
 - `compareVersions` orders the numbers in a pre-release as numbers: `rc2` stands before `rc10`.
 - `VIGINE_SANITIZER` and `VIGINE_COVERAGE` reach the library, its tests and its programs.
 - `compareVersions` orders versions by their released numbers: the counters of a dev build (`1.4.2.dev-1.0.3`) are no pre-release and do not order the versions.
-- The version of the library is read from the file `VERSION` at the root, `X.Y.Z` or `X.Y.Z.dev-A.B.C`, the counters of the changes since the release; the project and the package take the released part alone, and a file of neither form stops the configure naming its content.
+- The version of the library is read from the file `VERSION` at the root, `X.Y.Z` or `X.Y.Z.dev-A.B.C`, the counters of the changes since the release; the project and the package take the released part alone, and a file of neither form stops the configure naming its content. `version()` gives the released part, from the same file.
 
 ## 0.2.0
 

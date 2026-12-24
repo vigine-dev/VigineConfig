@@ -22,7 +22,7 @@ source = "the lead, 13.12.2026; Vigine's control grants and load folder (catch o
 
 [[requirement]]
 id = "REQ_CONFIG_uses_005"
-text = "version() of vigineconfig/vigineconfig.h shall name the library's version as a text that is not empty: 0.3.0, the version CHANGELOG.md records last."
+text = "version() of vigineconfig/vigineconfig.h shall name the library's version as a text that is not empty: 0.2.0, the version CHANGELOG.md records last."
 source = "the lead, 13.12.2026; Vigine's src/core/config/vigineconfigversion.cpp (vigineConfigCoreVersion)"
 
 [[requirement]]

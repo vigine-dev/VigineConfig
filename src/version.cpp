@@ -2,5 +2,5 @@
 
 namespace vigine::config
 {
-const char *version() noexcept { return "0.3.0"; }
+const char *version() noexcept { return VIGINECONFIG_RELEASED_VERSION; }
 } // namespace vigine::config
