@@ -1,0 +1,14 @@
+[[requirement]]
+id = "REQ_CONFIG_settings_001"
+text = "If a dotted key has an empty part, then ConfigKey shall refuse it with std::invalid_argument that says so; any other shall be parted at its dots, and an empty text shall be the root."
+source = "24.12.2026: an ability of the code no component scenario held; configkey.h; keys are typed by people"
+
+[[requirement]]
+id = "REQ_CONFIG_settings_002"
+text = "If the value that is to be written is no table, then serializeToml shall refuse it with std::invalid_argument and write nothing."
+source = "24.12.2026: an ability of the code no component scenario held; tomlcodec.h, serializeToml"
+
+[[requirement]]
+id = "REQ_CONFIG_settings_003"
+text = "When a settings text holds a date or a time, parseToml shall give it as its ISO 8601 words, and serializeToml shall write those words."
+source = "24.12.2026: an ability of the code no component scenario held; tomlcodec.h, parseToml"
