@@ -11,6 +11,12 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 option(VIGINECONFIG_BUILD_TESTS "Build VigineConfig tests (they come from VigineUnitTest)" ON)
 
+# VigineUnitTest brings the tests and the checks a build may carry (VIGINE_SANITIZER, VIGINE_COVERAGE); it is
+# found from CMAKE_PREFIX_PATH (<root>/install/<variant>).
+if(VIGINECONFIG_BUILD_TESTS OR VIGINE_SANITIZER OR VIGINE_COVERAGE)
+    find_package(VigineUnitTest 0.2 REQUIRED)
+endif()
+
 # VigineFormat is found from CMAKE_PREFIX_PATH (<root>/install/<variant>).
 find_package(VigineFormat REQUIRED)
 
@@ -89,10 +95,8 @@ install(FILES
     DESTINATION ${VIGINECONFIG_PACKAGE_DIR})
 
 # --- tests ---------------------------------------------------------------
-# VigineUnitTest is found from CMAKE_PREFIX_PATH (<root>/install/<variant>).
 if(VIGINECONFIG_BUILD_TESTS)
     enable_testing()
-    find_package(VigineUnitTest REQUIRED)
     vigine_unit_add_tests(vigineconfig-test SOURCES
         test/configkey_test.cpp
         test/configtree_test.cpp
@@ -130,4 +134,9 @@ if(VIGINECONFIG_BUILD_TESTS)
     endif()
     target_link_libraries(vigineconfig_uses PRIVATE ${CMAKE_DL_LIBS})
     add_dependencies(vigineconfig_uses vigineconfig_usesmodule)
+endif()
+
+# Once every target is declared, the tests included.
+if(VigineUnitTest_FOUND)
+    vigine_apply_quality(${PROJECT_SOURCE_DIR})
 endif()
