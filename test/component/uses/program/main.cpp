@@ -146,9 +146,9 @@ int refuses()
 int versions()
 {
     const char *named = vigine::config::version();
-    std::printf("{\"named\":%s,\"is_0_2_0\":%s}\n",
+    std::printf("{\"named\":%s,\"is_0_3_0\":%s}\n",
                 said(named != nullptr && std::strlen(named) > 0),
-                said(named != nullptr && std::strcmp(named, "0.2.0") == 0));
+                said(named != nullptr && std::strcmp(named, "0.3.0") == 0));
     return 0;
 }
 
