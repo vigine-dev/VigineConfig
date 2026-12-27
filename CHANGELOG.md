@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The recipe names the sanitizer, clang-tidy, coverage and scenario steps the line asks, and its configure writes the compile commands clang-tidy reads.
 - `ILayeredStore` with `createLayeredStore`, and `ISchemaRegistry::validate` with `ValidationResult`, are gone: no repository called them.
 - A control character in a word of a release index is written as an escape of TOML, so the index reads back.
 - `compareVersions` orders the numbers in a pre-release as numbers: `rc2` stands before `rc10`.
