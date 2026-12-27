@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The recipe says that coverage is not possible on Windows: the build's cmake refuses it there.
+- The component scenarios take the programs of build/debug, then of build/release, not the newest of the whole `build/`.
 - `test/tree.toml` names the unit tests by groups of functionality.
 - The recipe names the sanitizer, clang-tidy, coverage and scenario steps the line asks, and its configure writes the compile commands clang-tidy reads.
 - `ILayeredStore` with `createLayeredStore`, and `ISchemaRegistry::validate` with `ValidationResult`, are gone: no repository called them.
