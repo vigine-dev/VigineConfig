@@ -1,0 +1,78 @@
+# The tree of this repository's unit tests (docs/test-tree.md in VigineTest).
+# A change of a build file touches every group; a group's own paths are its area and the test files of its suites.
+
+[[group]]
+name = "unit/config/values"
+runs = "program"
+where = "vigineconfig-test"
+filter = "ConfigKeyTest.*:ConfigTreeTest.*:ConfigValueTest.*"
+touched_by = [
+    "include/vigine/config/configkey.h",
+    "src/configkey.cpp",
+    "include/vigine/config/configtree.h",
+    "src/configtree.cpp",
+    "include/vigine/config/configvalue.h",
+    "test/configkey_test.cpp",
+    "test/configtree_test.cpp",
+    "test/configvalue_test.cpp",
+    "CMakeLists.txt",
+    "cmake",
+    "vigine.build.toml",
+]
+
+[[group]]
+name = "unit/config/codecs"
+runs = "program"
+where = "vigineconfig-test"
+filter = "TomlCodecTest.*"
+touched_by = [
+    "include/vigine/config/tomlcodec.h",
+    "src/tomlcodec.cpp",
+    "test/tomlcodec_test.cpp",
+    "CMakeLists.txt",
+    "cmake",
+    "vigine.build.toml",
+]
+
+[[group]]
+name = "unit/config/schema"
+runs = "program"
+where = "vigineconfig-test"
+filter = "SchemaRegistryTest.*"
+touched_by = [
+    "include/vigine/config/schemaregistry.h",
+    "src/schemaregistry.cpp",
+    "test/schemaregistry_test.cpp",
+    "CMakeLists.txt",
+    "cmake",
+    "vigine.build.toml",
+]
+
+[[group]]
+name = "unit/config/releaseindex"
+runs = "program"
+where = "vigineconfig-test"
+filter = "ReleaseIndex.*"
+touched_by = [
+    "include/vigine/config/releaseindex.h",
+    "src/releaseindex.cpp",
+    "include/vigine/config/version.h",
+    "src/version.cpp",
+    "test/releaseindex_test.cpp",
+    "CMakeLists.txt",
+    "cmake",
+    "vigine.build.toml",
+]
+
+[[group]]
+name = "unit/config/library"
+runs = "program"
+where = "vigineconfig-test"
+filter = "VigineConfigSmoke.*"
+touched_by = [
+    "test/smoke_test.cpp",
+    "include/vigineconfig/vigineconfig.h",
+    "CMakeLists.txt",
+    "cmake",
+    "vigine.build.toml",
+]
