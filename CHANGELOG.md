@@ -5,6 +5,7 @@
 - The recipe says that coverage is not possible on Windows: the build's cmake refuses it there.
 - The component scenarios take the programs of build/debug, then of build/release, not the newest of the whole `build/`.
 - `test/tree.toml` names the unit tests by groups of functionality.
+- `test/tree.toml` names the component scenarios by groups, each with the files its scenarios read.
 - The recipe names the sanitizer, clang-tidy, coverage and scenario steps the line asks, and its configure writes the compile commands clang-tidy reads.
 - `ILayeredStore` with `createLayeredStore`, and `ISchemaRegistry::validate` with `ValidationResult`, are gone: no repository called them.
 - A control character in a word of a release index is written as an escape of TOML, so the index reads back.

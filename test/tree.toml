@@ -1,5 +1,5 @@
-# The tree of this repository's unit tests (docs/test-tree.md in VigineTest).
-# A change of a build file touches every group; a group's own paths are its area and the test files of its suites.
+# The tree of this repository's tests (docs/test-tree.md in VigineTest).
+# A change of a build file touches every unit group; a group's own paths are its area and the test files of its suites.
 
 [[group]]
 name = "unit/config/values"
@@ -76,3 +76,36 @@ touched_by = [
     "cmake",
     "vigine.build.toml",
 ]
+
+# The groups of the component scenarios. Each claims the files its scenarios read under test/component and no source: a
+# source is for the unit groups to claim, so that one they miss is seen as missed.
+
+[[group]]
+name = "component/libversion"
+runs = "features"
+where = "test/component/libversion"
+touched_by = ["test/component/libversion", "test/component/conftest.py"]
+
+[[group]]
+name = "component/releaseindex"
+runs = "features"
+where = "test/component/releaseindex"
+touched_by = ["test/component/releaseindex", "test/component/conftest.py"]
+
+[[group]]
+name = "component/sanitizer"
+runs = "features"
+where = "test/component/sanitizer"
+touched_by = ["test/component/sanitizer", "test/component/conftest.py"]
+
+[[group]]
+name = "component/settings"
+runs = "features"
+where = "test/component/settings"
+touched_by = ["test/component/settings", "test/component/conftest.py"]
+
+[[group]]
+name = "component/uses"
+runs = "features"
+where = "test/component/uses"
+touched_by = ["test/component/uses", "test/component/conftest.py"]
